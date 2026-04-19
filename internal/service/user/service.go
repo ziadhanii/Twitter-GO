@@ -9,6 +9,7 @@ import (
 
 type UserService interface {
 	Register(ctx context.Context, request *dto.RegisterRequest) (int64, int, error)
+	Login(ctx context.Context, request *dto.LoginRequest) (string, string, int, error)
 
 	// Methods will be added later
 }
