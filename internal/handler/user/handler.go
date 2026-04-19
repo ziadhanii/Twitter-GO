@@ -19,5 +19,6 @@ func NewHandler(api *gin.Engine, userService user.UserService) *Handler {
 }
 
 func (handler *Handler) RouteList() {
-
+	authRouter := handler.api.Group("/auth")
+	authRouter.POST("/register", handler.Register)
 }

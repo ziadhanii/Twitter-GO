@@ -2,10 +2,14 @@ package user
 
 import (
 	"Twitter/internal/config"
+	"Twitter/internal/dto"
 	"Twitter/internal/repository/user"
+	"context"
 )
 
 type UserService interface {
+	Register(ctx context.Context, request *dto.RegisterRequest) (int64, int, error)
+
 	// Methods will be added later
 }
 
