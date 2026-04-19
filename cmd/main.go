@@ -10,11 +10,13 @@ import (
 	"log"
 
 	"github.com/gin-gonic/gin"
+	"github.com/go-playground/validator/v10"
 )
 
 func main() {
 	gin.SetMode(gin.ReleaseMode)
 	r := gin.Default()
+	validate := validator.New()
 
 	// config
 	cfg, err := config.LoadConfig()
@@ -36,7 +38,7 @@ func main() {
 	// dependencies
 	userRepository := userRepo.NewRepository(db)
 	userSvc := userService.NewUserService(cfg, userRepository)
-	userHdl := userHandler.NewHandler(r, userSvc)
+	userHdl := userHandler.NewHandler(r, validate, userSvc)
 
 	// middleware debug (optional)
 	r.Use(func(c *gin.Context) {

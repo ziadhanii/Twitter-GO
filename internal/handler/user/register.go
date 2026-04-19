@@ -7,7 +7,7 @@ import (
 	"github.com/gin-gonic/gin"
 )
 
-func (h *Handler) Register(c *gin.Context) {
+func (handler *Handler) Register(c *gin.Context) {
 	var (
 		ctx = c.Request.Context()
 		req dto.RegisterRequest
@@ -21,8 +21,15 @@ func (h *Handler) Register(c *gin.Context) {
 		return
 	}
 
+	if err := handler.validate.Struct(req); err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{
+			"error": err.Error(),
+		})
+		return
+	}
+
 	// 2. call service
-	userID, status, err := h.userService.Register(ctx, &req)
+	userID, status, err := handler.userService.Register(ctx, &req)
 	if err != nil {
 		c.JSON(status, gin.H{
 			"error": err.Error(),

@@ -2,8 +2,8 @@ POST http://localhost:8080/auth/register
 Content-Type: application/json
 
 {
-  "email": "test@test.com",
-  "username": "ziad",
+  "email": "testt@test.com",
+  "username": "ziadd",
   "password": "123456",
   "password_confirm": "123456"
 }
