@@ -11,9 +11,12 @@ import (
 	"golang.org/x/crypto/bcrypt"
 )
 
-func (s *userService) Register(ctx context.Context, request *dto.RegisterRequest) (int64, int, error) {
+func (s *userService) Register(
+	ctx context.Context,
+	req *dto.RegisterRequest,
+) (int64, int, error) {
 
-	existingUser, err := s.repo.GetUserByEmailOrUsername(ctx, request.Email, request.Username)
+	existingUser, err := s.repo.GetUserByEmailOrUsername(ctx, req.Email, req.Username)
 	if err != nil {
 		return 0, http.StatusInternalServerError, err
 	}
@@ -22,30 +25,29 @@ func (s *userService) Register(ctx context.Context, request *dto.RegisterRequest
 		return 0, http.StatusConflict, errors.New("user already exists")
 	}
 
-	if request.Password != request.PasswordConfirm {
+	if req.Password != req.PasswordConfirm {
 		return 0, http.StatusBadRequest, errors.New("passwords do not match")
 	}
 
-	passwordHash, err := bcrypt.GenerateFromPassword([]byte(request.Password), bcrypt.DefaultCost)
+	hashedPassword, err := bcrypt.GenerateFromPassword([]byte(req.Password), bcrypt.DefaultCost)
 	if err != nil {
 		return 0, http.StatusInternalServerError, err
 	}
 
 	now := time.Now()
 
-	userModel := &model.UserModel{
-		Email:     request.Email,
-		Username:  request.Username,
-		Password:  string(passwordHash),
+	user := &model.UserModel{
+		Email:     req.Email,
+		Username:  req.Username,
+		Password:  string(hashedPassword),
 		CreatedAt: now,
 		UpdatedAt: now,
 	}
 
-	userID, err := s.repo.CreateUser(ctx, userModel)
+	userID, err := s.repo.CreateUser(ctx, user)
 	if err != nil {
 		return 0, http.StatusInternalServerError, err
 	}
 
-	// 7. success
 	return userID, http.StatusCreated, nil
 }

@@ -1,6 +1,7 @@
 package user
 
 import (
+	"Twitter/internal/middleware"
 	"Twitter/internal/service/user"
 
 	"github.com/gin-gonic/gin"
@@ -21,8 +22,14 @@ func NewHandler(api *gin.Engine, validate *validator.Validate, userService user.
 	}
 }
 
-func (handler *Handler) RouteList() {
-	authRouter := handler.api.Group("/auth")
-	authRouter.POST("/register", handler.Register)
-	authRouter.POST("/login", handler.Login)
+func (handler *Handler) RouteList(secretKey string) {
+	auth := handler.api.Group("/auth")
+
+	auth.POST("/register", handler.Register)
+	auth.POST("/login", handler.Login)
+
+	auth.POST("/refresh",
+		middleware.AuthRefreshMiddleware(secretKey),
+		handler.RefreshToken,
+	)
 }

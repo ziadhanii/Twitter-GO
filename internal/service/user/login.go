@@ -15,45 +15,47 @@ import (
 
 func (s *userService) Login(
 	ctx context.Context,
-	request *dto.LoginRequest,
+	req *dto.LoginRequest,
 ) (string, string, int, error) {
 
 	// 1. find user
-	existingUser, err := s.repo.GetUserByEmailOrUsername(ctx, request.Email, "")
+	user, err := s.repo.GetUserByEmailOrUsername(ctx, req.Email, "")
 	if err != nil {
 		return "", "", http.StatusInternalServerError, err
 	}
 
-	if existingUser == nil {
+	if user == nil {
 		return "", "", http.StatusUnauthorized, errors.New("invalid credentials")
 	}
 
 	// 2. check password
 	if err := bcrypt.CompareHashAndPassword(
-		[]byte(existingUser.Password),
-		[]byte(request.Password),
+		[]byte(user.Password),
+		[]byte(req.Password),
 	); err != nil {
 		return "", "", http.StatusUnauthorized, errors.New("invalid credentials")
 	}
 
 	// 3. generate access token
 	accessToken, err := jwt.CreateToken(
-		existingUser.ID,
-		existingUser.Username,
+		user.ID,
+		user.Username,
 		s.cfg.SecretJwt,
 	)
 	if err != nil {
 		return "", "", http.StatusInternalServerError, err
 	}
 
-	// 4. check existing refresh token
-	existingRefreshToken, err := s.repo.GetRefreshToken(ctx, existingUser.ID, time.Now())
+	now := time.Now()
+
+	// 4. check existing valid refresh token
+	storedRefreshToken, err := s.repo.GetRefreshToken(ctx, user.ID, now)
 	if err != nil {
 		return "", "", http.StatusInternalServerError, err
 	}
 
-	if existingRefreshToken != nil {
-		return accessToken, existingRefreshToken.RefreshToken, http.StatusOK, nil
+	if storedRefreshToken != nil {
+		return accessToken, storedRefreshToken.RefreshToken, http.StatusOK, nil
 	}
 
 	// 5. generate new refresh token
@@ -64,11 +66,11 @@ func (s *userService) Login(
 
 	// 6. store refresh token
 	err = s.repo.StoreRefreshToken(ctx, &model.RefreshTokenModel{
-		UserID:       existingUser.ID,
+		UserID:       user.ID,
 		RefreshToken: newRefreshToken,
-		ExpiredAt:    time.Now().Add(7 * 24 * time.Hour), // 7 days
-		CreatedAt:    time.Now(),
-		UpdatedAt:    time.Now(),
+		ExpiredAt:    now.Add(7 * 24 * time.Hour),
+		CreatedAt:    now,
+		UpdatedAt:    now,
 	})
 	if err != nil {
 		return "", "", http.StatusInternalServerError, err

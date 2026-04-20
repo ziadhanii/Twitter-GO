@@ -54,7 +54,7 @@ func main() {
 	})
 
 	// register user routes
-	userHdl.RouteList()
+	userHdl.RouteList(cfg.SecretJwt)
 
 	// run server
 	server := fmt.Sprintf(":%s", cfg.Port)
