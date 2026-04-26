@@ -16,7 +16,7 @@ func ConnectMySQL(cfg *config.Config) (*sql.DB, error) {
 	log.Println("Initializing MySQL connection")
 
 	dsn := fmt.Sprintf(
-		"%s:%s@tcp(%s:%s)/%s?charset=utf8mb4&parseTime=true&loc=Local&timeout=5s&readTimeout=5s&writeTimeout=5s",
+		"%s:%s@tcp(%s:%s)/%s?charset=utf8mb4&parseTime=true&loc=Local&tls=true&timeout=5s&readTimeout=5s&writeTimeout=5s",
 		cfg.DBUser,
 		cfg.DBPassword,
 		cfg.DBHost,
