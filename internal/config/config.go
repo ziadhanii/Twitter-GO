@@ -1,7 +1,6 @@
 package config
 
 import (
-	"fmt"
 	"log"
 	"os"
 
@@ -22,23 +21,33 @@ type Config struct {
 
 func LoadConfig() (*Config, error) {
 
-	err := godotenv.Load()
-
-	if err != nil {
-		return nil, fmt.Errorf("failed to load .env file: %w", err)
+	if os.Getenv("APP_ENV") != "production" {
+		err := godotenv.Load()
+		if err != nil {
+			log.Println("No .env file found (this is OK in production)")
+		}
 	}
 
 	log.Println("config loaded")
 
-	return &Config{
-		Port:           os.Getenv("PORT"),
-		DBUrlMigration: os.Getenv("DATABASE_URL"),
-		SecretJwt:      os.Getenv("SECRET_JWT"),
+	cfg := &Config{
+		Port:           getEnv("PORT", "3000"),
+		DBUrlMigration: getEnv("DATABASE_URL", ""),
+		SecretJwt:      getEnv("SECRET_JWT", ""),
 
-		DBHost:     os.Getenv("BLUEPRINT_DB_HOST"),
-		DBUser:     os.Getenv("BLUEPRINT_DB_USERNAME"),
-		DBName:     os.Getenv("BLUEPRINT_DB_DATABASE"),
-		DBPassword: os.Getenv("BLUEPRINT_DB_PASSWORD"),
-		DBPort:     os.Getenv("BLUEPRINT_DB_PORT"),
-	}, nil
+		DBHost:     getEnv("BLUEPRINT_DB_HOST", ""),
+		DBUser:     getEnv("BLUEPRINT_DB_USERNAME", ""),
+		DBName:     getEnv("BLUEPRINT_DB_DATABASE", ""),
+		DBPassword: getEnv("BLUEPRINT_DB_PASSWORD", ""),
+		DBPort:     getEnv("BLUEPRINT_DB_PORT", "3306"),
+	}
+
+	return cfg, nil
+}
+
+func getEnv(key, fallback string) string {
+	if value, exists := os.LookupEnv(key); exists && value != "" {
+		return value
+	}
+	return fallback
 }
