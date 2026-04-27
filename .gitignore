@@ -26,3 +26,6 @@ Thumbs.db
 go.work
 
 *.templ.go
+
+*.json
+*.http
