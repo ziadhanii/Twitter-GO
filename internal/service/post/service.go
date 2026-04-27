@@ -8,7 +8,8 @@ import (
 )
 
 type PostService interface {
-	StorePost(ctx context.Context, request *dto.CreatePostRequest, userID int64) (int64, int, error)
+	CreatePost(ctx context.Context, request *dto.CreateOrUpdatePostRequest, userID int64) (int64, int, error)
+	UpdatePost(ctx context.Context, request *dto.CreateOrUpdatePostRequest, postID int64, userID int64) (int, error)
 }
 
 type postService struct {

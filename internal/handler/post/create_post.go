@@ -10,7 +10,7 @@ import (
 func (handler *Handler) CreatePost(c *gin.Context) {
 	var (
 		ctx = c.Request.Context()
-		req dto.CreatePostRequest
+		req dto.CreateOrUpdatePostRequest
 	)
 
 	// 1. bind + validate
@@ -31,7 +31,7 @@ func (handler *Handler) CreatePost(c *gin.Context) {
 	userID := c.GetInt64("userID")
 
 	// 2. call service
-	id, statusCode, err := handler.postService.StorePost(ctx, &req, userID)
+	id, statusCode, err := handler.postService.CreatePost(ctx, &req, userID)
 	if err != nil {
 		c.JSON(statusCode, gin.H{
 			"error": err.Error(),
@@ -40,7 +40,7 @@ func (handler *Handler) CreatePost(c *gin.Context) {
 	}
 
 	// 3. success response
-	c.JSON(http.StatusCreated, dto.CreatePostResponse{
+	c.JSON(http.StatusCreated, dto.CreateOrUpdatePostResponse{
 		ID: id,
 	})
 }

@@ -9,6 +9,7 @@ import (
 type PostRepository interface {
 	CreatePost(ctx context.Context, post *model.PostModel) (int64, error)
 	GetPostById(ctx context.Context, id int64) (*model.PostModel, error)
+	UpdatePost(ctx context.Context, id int64, post *model.PostModel) error
 }
 type postRepository struct {
 	db *sql.DB

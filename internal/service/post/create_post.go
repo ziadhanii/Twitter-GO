@@ -7,9 +7,9 @@ import (
 	"net/http"
 )
 
-func (r *postService) StorePost(ctx context.Context, request *dto.CreatePostRequest, userID int64) (int64, int, error) {
+func (s *postService) CreatePost(ctx context.Context, request *dto.CreateOrUpdatePostRequest, userID int64) (int64, int, error) {
 
-	id, err := r.repo.CreatePost(ctx,
+	id, err := s.repo.CreatePost(ctx,
 		&model.PostModel{
 			UserId:  userID,
 			Title:   request.Title,

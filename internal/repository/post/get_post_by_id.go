@@ -9,8 +9,8 @@ import (
 
 func (r *postRepository) GetPostById(ctx context.Context, id int64) (*model.PostModel, error) {
 	query := `SELECT id, user_id, title, content, created_at, updated_at 
-	          FROM posts 
-	          WHERE id = ?`
+	          FROM posts
+	          WHERE id = ? AND deleted_at IS NULL`
 
 	post := &model.PostModel{}
 

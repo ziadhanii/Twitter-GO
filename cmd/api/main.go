@@ -2,12 +2,12 @@ package main
 
 import (
 	"Twitter/internal/config"
-	userHandler "Twitter/internal/handler/user"
-	userRepo "Twitter/internal/repository/user"
-	userService "Twitter/internal/service/user"
 	postHandler "Twitter/internal/handler/post"
+	userHandler "Twitter/internal/handler/user"
 	postRepo "Twitter/internal/repository/post"
+	userRepo "Twitter/internal/repository/user"
 	postService "Twitter/internal/service/post"
+	userService "Twitter/internal/service/user"
 	"Twitter/pkg/internalsql"
 	"fmt"
 	"log"
@@ -60,17 +60,15 @@ func main() {
 		c.Next()
 	})
 
-	// Routes
 	r.GET("/", func(c *gin.Context) {
 		c.JSON(200, gin.H{
-			"message": "API is working 🚀",
+			"message": "API is working",
 		})
 	})
 
 	userHdl.RouteList(cfg.SecretJwt)
 	postHdl.RouteList(cfg.SecretJwt)
 
-	// ✅ PORT handling (Vercel compatible)
 	port := os.Getenv("PORT")
 	if port == "" {
 		port = cfg.Port

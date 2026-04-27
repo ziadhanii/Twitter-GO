@@ -27,4 +27,6 @@ func (handler *Handler) RouteList(secretKey string) {
 
 	postGroup.Use(middleware.AuthMiddleware(secretKey))
 	postGroup.POST("", handler.CreatePost)
+	postGroup.PUT("/:post_id", handler.UpdatePost)
+
 }

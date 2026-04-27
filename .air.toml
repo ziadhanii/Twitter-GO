@@ -3,11 +3,11 @@ testdata_dir = "testdata"
 tmp_dir = "tmp"
 
 [build]
-cmd = "go build -o tmp/main.exe ./api/cmd"
+cmd = "go build -o tmp/main.exe ./cmd/api"
 entrypoint = "tmp/main.exe"
 
 delay = 1000
-exclude_dir = ["assets", "tmp", "vendor", "testdata", "node_modules"]
+exclude_dir = ["assets", "tmp", "vendor", "testdata", "node_modules", ".idea"]
 exclude_regex = ["_test.go"]
 include_ext = ["go", "tpl", "tmpl", "html"]
 
