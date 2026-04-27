@@ -10,6 +10,7 @@ import (
 type PostService interface {
 	CreatePost(ctx context.Context, request *dto.CreateOrUpdatePostRequest, userID int64) (int64, int, error)
 	UpdatePost(ctx context.Context, request *dto.CreateOrUpdatePostRequest, postID int64, userID int64) (int, error)
+	DeletePost(ctx context.Context, postID int64, userID int64) (int, error)
 }
 
 type postService struct {
