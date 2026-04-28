@@ -1,6 +1,7 @@
 package main
 
 import (
+	_ "Twitter/docs"
 	"Twitter/internal/config"
 	postHandler "Twitter/internal/handler/post"
 	userHandler "Twitter/internal/handler/user"
@@ -15,8 +16,14 @@ import (
 
 	"github.com/gin-gonic/gin"
 	"github.com/go-playground/validator/v10"
+	swaggerFiles "github.com/swaggo/files"
+	ginSwagger "github.com/swaggo/gin-swagger"
 )
 
+// @securityDefinitions.apikey BearerAuth
+// @in header
+// @name Authorization
+// @description Type "Bearer" followed by a space and JWT token.
 func main() {
 	// gin
 	gin.SetMode(gin.ReleaseMode)
@@ -65,6 +72,7 @@ func main() {
 			"message": "API is working",
 		})
 	})
+	r.GET("/swagger/*any", ginSwagger.WrapHandler(swaggerFiles.Handler))
 
 	userHdl.RouteList(cfg.SecretJwt)
 	postHdl.RouteList(cfg.SecretJwt)

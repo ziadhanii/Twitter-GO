@@ -7,6 +7,17 @@ import (
 	"github.com/gin-gonic/gin"
 )
 
+// @Summary Login User
+// @Description Authenticate user and return access & refresh tokens
+// @Tags auth
+// @Accept json
+// @Produce json
+// @Param request body dto.LoginRequest true "Login Data"
+// @Success 200 {object} dto.LoginResponse
+// @Failure 400 {object} map[string]string
+// @Failure 401 {object} map[string]string
+// @Failure 500 {object} map[string]string
+// @Router  /auth/login [post]
 func (handler *Handler) Login(c *gin.Context) {
 	var (
 		ctx = c.Request.Context()

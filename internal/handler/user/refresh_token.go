@@ -8,6 +8,18 @@ import (
 
 )
 
+// @Summary Refresh Token
+// @Description Generate new access and refresh tokens using refresh token
+// @Tags auth
+// @Accept json
+// @Produce json
+// @Param request body dto.RefreshTokenRequest true "Refresh Token Data"
+// @Success 200 {object} dto.RefreshTokenResponse
+// @Failure 400 {object} map[string]string
+// @Failure 401 {object} map[string]string
+// @Failure 500 {object} map[string]string
+// @Security BearerAuth
+// @Router  /auth/refresh-token [post]
 func (handler *Handler) RefreshToken(c *gin.Context) {
 	var (
 		ctx = c.Request.Context()

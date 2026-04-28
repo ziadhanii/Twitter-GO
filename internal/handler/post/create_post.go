@@ -7,6 +7,18 @@ import (
 	"github.com/gin-gonic/gin"
 )
 
+// @Summary Create Post
+// @Description Create a new post for the authenticated user
+// @Tags posts
+// @Accept json
+// @Produce json
+// @Param request body dto.CreateOrUpdatePostRequest true "Post Data"
+// @Success 201 {object} dto.CreateOrUpdatePostResponse
+// @Failure 400 {object} map[string]string
+// @Failure 401 {object} map[string]string
+// @Failure 500 {object} map[string]string
+// @Security BearerAuth
+// @Router /tweets [post]
 func (handler *Handler) CreatePost(c *gin.Context) {
 	var (
 		ctx = c.Request.Context()

@@ -8,6 +8,20 @@ import (
 	"github.com/gin-gonic/gin"
 )
 
+// @Summary Update Post
+// @Description Update an existing post by ID
+// @Tags posts
+// @Accept json
+// @Produce json
+// @Param post_id path int true "Post ID"
+// @Param request body dto.CreateOrUpdatePostRequest true "Post Data"
+// @Success 200 {object} dto.CreateOrUpdatePostResponse
+// @Failure 400 {object} map[string]string
+// @Failure 401 {object} map[string]string
+// @Failure 404 {object} map[string]string
+// @Failure 500 {object} map[string]string
+// @Security BearerAuth
+// @Router /tweets/{post_id} [put]
 func (handler *Handler) UpdatePost(c *gin.Context) {
 	var (
 		ctx = c.Request.Context()

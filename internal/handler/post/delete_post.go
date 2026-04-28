@@ -7,6 +7,18 @@ import (
 	"github.com/gin-gonic/gin"
 )
 
+// @Summary Delete Post
+// @Description Delete a post by ID
+// @Tags posts
+// @Produce json
+// @Param post_id path int true "Post ID"
+// @Success 200 {object} map[string]string
+// @Failure 400 {object} map[string]string
+// @Failure 401 {object} map[string]string
+// @Failure 404 {object} map[string]string
+// @Failure 500 {object} map[string]string
+// @Security BearerAuth
+// @Router /tweets/{post_id} [delete]
 func (handler *Handler) DeletePost(c *gin.Context) {
 	var (
 		ctx       = c.Request.Context()
