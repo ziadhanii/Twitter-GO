@@ -14,6 +14,8 @@ import (
 func ConnectMySQL(cfg *config.Config) (*sql.DB, error) {
 
 	log.Println("Initializing MySQL connection")
+	log.Println("DBHost:", cfg.DBHost)
+	log.Println("DBPort:", cfg.DBPort)
 
 	dsn := fmt.Sprintf(
 		"%s:%s@tcp(%s:%s)/%s?charset=utf8mb4&parseTime=true&loc=Local&tls=skip-verify&timeout=5s&readTimeout=5s&writeTimeout=5s",
